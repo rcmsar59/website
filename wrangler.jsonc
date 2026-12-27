@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static-assets deployment: serves the Astro build
+  // output (dist/) as a purely static site — no Worker script needed.
+  "name": "website",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist"
+  }
+}
