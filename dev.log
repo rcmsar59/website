@@ -1,0 +1,26 @@
+
+> station59-website@0.0.1 dev
+> astro dev
+
+[2m12:05:04[22m [34m[types][39m Generated [2m1ms[22m
+[2m12:05:04[22m [34m[vite][39m connected.
+[2m12:05:06[22m [34m[vite][39m connected.
+[2m12:05:06[22m [34m[content][39m Syncing content
+[2m12:05:07[22m [34m[content][39m Synced content
+[42m[1m astro [22m[49m [32mv7.5.3[39m [2mready in[22m 3040 [2mms[22m
+[2m┃[22m Local    [36mhttp://localhost:4321/[39m
+[2m┃[22m Network  [2muse --host to expose[22m
+[2m12:05:07[22m [32mwatching for file changes...[39m
+[2m12:05:13[22m [34m[200][39m / [2m107ms[22m
+[2m12:05:14[22m [34m[200][39m / [2m5ms[22m
+[2m12:05:20[22m [34m[200][39m /donate/ [2m13ms[22m
+[2m12:05:39[22m [34m[200][39m / [2m5ms[22m
+[2m12:06:21[22m [34m[200][39m /join/ [2m12ms[22m
+[2m12:06:29[22m [34m[200][39m /donate/ [2m2ms[22m
+[2m12:06:33[22m [34m[200][39m /safety/ [2m10ms[22m
+[2m12:06:41[22m [34m[200][39m /links/ [2m15ms[22m
+[2m12:06:45[22m [34m[200][39m /news/ [2m12ms[22m
+[2m12:06:47[22m [34m[200][39m /contact/ [2m11ms[22m
+[2m12:07:46[22m [34m[200][39m / [2m2ms[22m
+[2m12:07:48[22m [34m[200][39m /join/ [2m3ms[22m
+[2m12:08:03[22m [34m[watch][39m /src/styles/global.css
