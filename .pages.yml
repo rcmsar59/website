@@ -1,0 +1,31 @@
+# Pages CMS configuration — https://pagescms.org
+# Members sign in with a GitHub account that has access to this repo, then
+# edit news through a web UI; every save is a commit that triggers a rebuild.
+media:
+  input: public/images
+  output: /images
+content:
+  - name: news
+    label: News
+    path: src/content/news
+    type: collection
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: description
+        label: Summary
+        type: string
+        description: One or two sentences shown on cards and in search results.
+      - name: image
+        label: Photo
+        type: image
+        description: Optional photo shown at the top of the post and on cards.
+      - name: body
+        label: Story
+        type: rich-text

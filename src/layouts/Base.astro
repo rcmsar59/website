@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Royal Canadian Marine Search and Rescue Station 59 — volunteer marine search and rescue serving Deep Bay and the surrounding waters of Baynes Sound, BC.',
+} = Astro.props;
+
+// Set to false at launch (when this site replaces rcmsar59.ca). Keeps the
+// preview deployment out of search engines until the board approves cutover.
+const PRE_LAUNCH = true;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/join/', label: 'Join Us' },
+  { href: '/donate/', label: 'Donate' },
+  { href: '/safety/', label: 'Your Safety' },
+  { href: '/links/', label: 'Links' },
+  { href: '/news/', label: 'News' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — RCM-SAR Station 59 · Deep Bay</title>
+    <meta name="description" content={description} />
+    {PRE_LAUNCH && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body class="bg-white text-slate-800 antialiased flex min-h-screen flex-col">
+    <!-- Emergency strip: always visible, every page -->
+    <div class="bg-rescue-800 text-white text-center text-sm px-4 py-2 font-medium">
+      Marine emergency? Dial <strong>911</strong> or call <strong>&ldquo;Coast Guard Radio&rdquo;</strong> on VHF Channel 16
+    </div>
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+      <div class="mx-auto max-w-6xl px-4 flex items-center justify-between gap-4 py-3">
+        <a href="/" class="shrink-0">
+          <img src="/images/logo.png" alt="RCM-SAR Station 59 · Deep Bay" class="h-12 w-auto" width="2382" height="710" />
+        </a>
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Main">
+          {nav.map((item) => (
+            <a
+              href={item.href}
+              class={`px-3 py-2 rounded-md transition-colors ${
+                path === item.href || (item.href !== '/' && path.startsWith(item.href))
+                  ? 'text-rescue-700 bg-rescue-700/10'
+                  : 'text-slate-700 hover:text-navy-900 hover:bg-slate-100'
+              }`}
+              aria-current={path === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="https://portal.rcmsar59.ca"
+            class="ml-2 px-3 py-2 rounded-md bg-navy-900 text-white hover:bg-navy-800 transition-colors"
+          >
+            Members
+          </a>
+        </nav>
+        <button
+          id="nav-toggle"
+          class="md:hidden p-2 rounded-md text-slate-700 hover:bg-slate-100"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+      <nav id="nav-menu" class="hidden md:hidden border-t border-slate-200 px-4 py-2 flex-col gap-1 text-sm font-medium" aria-label="Mobile">
+        {nav.map((item) => (
+          <a href={item.href} class="block px-3 py-2 rounded-md text-slate-700 hover:bg-slate-100">{item.label}</a>
+        ))}
+        <a href="https://portal.rcmsar59.ca" class="block px-3 py-2 rounded-md bg-navy-900 text-white text-center">Members</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-navy-950 text-slate-300 mt-16">
+      <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 sm:grid-cols-3 text-sm">
+        <div>
+          <p class="font-semibold text-white mb-2">RCM-SAR Station 59 — Deep Bay</p>
+          <p>Volunteer marine search and rescue serving Deep Bay, Baynes Sound and surrounding waters.</p>
+          <p class="mt-3">
+            <a href="mailto:info@rcmsar59.ca" class="text-white underline underline-offset-2 hover:text-slate-100">info@rcmsar59.ca</a>
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-white mb-2">Support us</p>
+          <p>
+            Operated by the Lighthouse Country Marine Rescue Society<br />
+            Registered Charity 86535 7529 RR0001
+          </p>
+          <a href="/donate/" class="inline-block mt-3 px-4 py-2 rounded-md bg-rescue-700 text-white font-medium hover:bg-rescue-800 transition-colors">Donate</a>
+        </div>
+        <div>
+          <p class="font-semibold text-white mb-2">Members</p>
+          <p><a href="https://portal.rcmsar59.ca" class="underline underline-offset-2 hover:text-white">Member portal</a></p>
+          <p class="mt-3"><a href="/contact/" class="underline underline-offset-2 hover:text-white">Contact the station</a></p>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-slate-400">
+          © {year} Lighthouse Country Marine Rescue Society · RCM-SAR Station 59, Deep Bay BC
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('nav-toggle');
+      const menu = document.getElementById('nav-menu');
+      btn?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('hidden') === false;
+        menu?.classList.toggle('flex', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

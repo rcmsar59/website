@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <p class="text-sm">
+      <a href="/news/" class="text-rescue-700 font-medium hover:underline">← Back to news</a>
+    </p>
+    <p class="mt-6 text-xs font-medium uppercase tracking-wide text-slate-500">{fmt.format(post.data.date)}</p>
+    <h1 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-navy-900">{post.data.title}</h1>
+    {post.data.image && (
+      <img src={post.data.image} alt="" class="mt-8 rounded-xl shadow-md w-full object-cover" />
+    )}
+    <div class="prose prose-slate mt-8 max-w-none prose-a:text-rescue-700">
+      <Content />
+    </div>
+  </article>
+</Base>

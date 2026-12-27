@@ -1,0 +1,4 @@
+# PRE-LAUNCH: block all crawling while this is a board-preview deployment.
+# Replace with "Allow: /" (or delete this file) at public launch.
+User-agent: *
+Disallow: /

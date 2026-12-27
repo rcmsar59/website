@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Base title="Contact" description="Contact RCM-SAR Station 59 — Deep Bay. For marine emergencies dial 911 or call Coast Guard Radio on VHF Channel 16.">
+  <PageHeader title="Contact us" intro="RCM-SAR Station 59 is located in Deep Bay Harbour." />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-2">
+    <div class="space-y-8">
+      <div class="rounded-xl border border-rescue-700/30 bg-rescue-700/5 p-6">
+        <h2 class="font-bold text-rescue-800">Marine emergencies</h2>
+        <p class="mt-2 text-slate-700">
+          Dial <strong>911</strong> or call <strong>"Coast Guard Radio"</strong> on VHF Channel 16.
+          Marine distress calls in our region are coordinated by JRCC Victoria.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">General inquiries</h2>
+        <p class="mt-3 text-slate-600">
+          For volunteering, donations, boating safety visits or anything else, email us at:
+        </p>
+        <a href="mailto:info@rcmsar59.ca" class="mt-4 inline-block px-6 py-3 rounded-md bg-navy-900 text-white font-semibold hover:bg-navy-800 transition-colors">
+          info@rcmsar59.ca
+        </a>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Members</h2>
+        <p class="mt-3 text-slate-600">
+          Station members can sign in at the
+          <a href="https://portal.rcmsar59.ca" class="text-rescue-700 underline underline-offset-2">member portal</a>.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-bold text-navy-900">Find us</h2>
+      <p class="mt-3 text-slate-600">Deep Bay Harbour, Deep Bay, British Columbia.</p>
+      <iframe
+        title="Map of Deep Bay Harbour"
+        src="https://www.google.com/maps?q=Deep+Bay+Marina,+Bowser,+BC&output=embed"
+        class="mt-4 w-full aspect-[4/3] rounded-xl border border-slate-200"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </section>
+</Base>

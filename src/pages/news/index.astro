@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title="News" description="News and events from RCM-SAR Station 59 — Deep Bay.">
+  <PageHeader title="Station news" intro="Community and events with Station 59." />
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    {posts.length === 0 ? (
+      <p class="text-slate-600">Nothing posted yet — check back soon.</p>
+    ) : (
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <a href={`/news/${post.id}/`} class="group rounded-xl border border-slate-200 bg-white overflow-hidden hover:shadow-md transition-shadow">
+            {post.data.image && (
+              <img src={post.data.image} alt="" class="h-44 w-full object-cover group-hover:opacity-90 transition-opacity" loading="lazy" />
+            )}
+            <div class="p-5">
+              <p class="text-xs font-medium uppercase tracking-wide text-slate-500">{fmt.format(post.data.date)}</p>
+              <h2 class="mt-1 font-bold text-navy-900 group-hover:text-rescue-700 transition-colors">{post.data.title}</h2>
+              {post.data.description && <p class="mt-2 text-sm text-slate-600 line-clamp-3">{post.data.description}</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>

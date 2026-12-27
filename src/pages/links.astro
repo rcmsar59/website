@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const groups = [
+  {
+    name: 'Weather, tides & conditions',
+    links: [
+      { label: 'Marine weather forecasts', url: 'http://weather.gc.ca/marine/forecast_e.html?mapID=02&siteID=14301' },
+      { label: 'Lightstation reports', url: 'https://weather.gc.ca/marine/weatherConditions-lightstation_e.html?mapID=02&siteID=16200' },
+      { label: 'Tidal predictions — Denman Island (7 days)', url: 'http://www.tides.gc.ca/eng/station?sid=7955' },
+      { label: 'Tides and fishing times: Denman Island', url: 'https://www.tideschart.com/Canada/British-Columbia/Comox-Valley-Regional-District/Denman-Island/' },
+      { label: 'Wind — real time', url: 'https://www.windyty.com/' },
+      { label: 'Deep Bay web cam', url: 'http://www.bigwavedave.ca/webcams.php?cam=16' },
+      { label: 'The Weather Network — Deep Bay', url: 'https://www.theweathernetwork.com/ca/weather/british-columbia/deep-bay' },
+    ],
+  },
+  {
+    name: 'Official sources',
+    links: [
+      { label: 'Canadian Coast Guard — Notices to Mariners', url: 'https://www.notmar.gc.ca/index-en.php' },
+      { label: 'Fisheries & Oceans Canada', url: 'http://www.dfo-mpo.gc.ca/index-eng.htm' },
+      { label: 'BC fishing licence: tidal waters', url: 'http://www.pac.dfo-mpo.gc.ca/fm-gp/rec/licence-permis/application-eng.html' },
+      { label: 'BC fishing licence: fresh water', url: 'http://www.fishing.gov.bc.ca/' },
+      { label: 'Marine safety: Transport Canada', url: 'http://www.tc.gc.ca/eng/marinesafety/menu.htm' },
+      { label: 'Ministry of Environment — British Columbia', url: 'http://www.gov.bc.ca/env/index.html' },
+    ],
+  },
+  {
+    name: 'Associations & neighbours',
+    links: [
+      { label: 'Harbour Authority Association of BC', url: '#' },
+      { label: 'Deep Bay Yacht Club', url: '#' },
+      { label: 'BC Marine Parks Forever', url: '#' },
+      { label: 'BC Sailing Association', url: '#' },
+      { label: 'Council of BC Yacht Clubs', url: '#' },
+      { label: 'Georgia Strait Alliance', url: '#' },
+      { label: 'Sea Kayak Association of BC', url: '#' },
+      { label: 'Deep Bay Marine Field Station / VIU', url: '#' },
+      { label: 'Canadian Power Squadron', url: '#' },
+    ],
+  },
+];
+---
+<Base title="Useful Links for Boaters" description="Marine weather, tides, official notices and local associations — useful links for boaters around Deep Bay and Baynes Sound.">
+  <PageHeader
+    title="Useful links for boaters"
+    intro="Looking for information? Try here — forecasts, tides, official notices and the organizations around our waters."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 space-y-12">
+    {groups.map((group) => (
+      <div>
+        <h2 class="text-xl font-bold text-navy-900 border-b border-slate-200 pb-2">{group.name}</h2>
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+          {group.links.map((link) => (
+            <li>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block rounded-md px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-rescue-700 transition-colors"
+              >
+                {link.label} <span class="text-slate-400">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <div class="rounded-xl bg-slate-50 border border-slate-200 p-6">
+      <h2 class="font-bold text-navy-900">Did you know?</h2>
+      <p class="mt-2 text-slate-600">
+        You can plan your next voyage with the official RCM-SAR Safe Boating App —
+        <a href="https://apps.apple.com/ca/app/rcm-sar-safe-boating/id1118693993" class="text-rescue-700 underline underline-offset-2">iOS</a>
+        or
+        <a href="https://play.google.com/store/apps/details?id=com.rcmsar.safeboating" class="text-rescue-700 underline underline-offset-2">Android</a>.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Base title="Donate" description="Support RCM-SAR Station 59 Deep Bay through the Lighthouse Country Marine Rescue Society — a registered charity. Tax receipts issued for donations of $20 or more.">
+  <PageHeader
+    title="Help us save lives"
+    intro="Your support means so much to our organization. A tax-deductible donation helps people affected by maritime disasters — and keeps our volunteers trained, equipped and on the water."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 grid gap-12 lg:grid-cols-3">
+    <div class="lg:col-span-2 space-y-10">
+      <div class="rounded-xl border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold text-navy-900">Donate online</h2>
+        <p class="mt-3 text-slate-600">
+          Secure online donations by debit or credit card are processed through CanadaHelps on behalf of the
+          <strong> Lighthouse Country Marine Rescue Society</strong>, the charitable organization that supports
+          RCM-SAR Unit 59 Deep Bay.
+        </p>
+        <a
+          href="https://www.canadahelps.org/en/charities/lighthouse-country-marine-rescue-society-unit-59/#donate-now-pane"
+          class="mt-5 inline-flex items-center gap-3 px-6 py-3 rounded-md bg-rescue-700 text-white font-semibold hover:bg-rescue-800 transition-colors"
+        >
+          <img src="/images/canada-helps.png" alt="" class="h-6 w-auto" />
+          Donate through CanadaHelps
+        </a>
+        <p class="mt-4 text-sm text-slate-500">
+          Tax receipts are issued for donations of $20 or greater. Please do not send cash in the mail.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Leave a legacy</h2>
+        <p class="mt-3 text-slate-600">
+          <em>"We live forever through what we give."</em> — Douglas M. Lawson.
+          Consider leaving a legacy to the Lighthouse Country Marine Rescue Society. For information about legacy
+          gifts, visit <a href="http://www.leavealegacy.ca/" class="text-rescue-700 underline underline-offset-2">LeaveALegacy.ca</a> —
+          there is a Vancouver Island chapter available to assist you.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Give your time</h2>
+        <p class="mt-3 text-slate-600">
+          Be one of our local heroes — <a href="/join/" class="text-rescue-700 underline underline-offset-2">find out how to join our team</a>.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-6">
+        <h3 class="font-bold text-navy-900">Our fundraising ethics</h3>
+        <p class="mt-2 text-slate-600">
+          Our organization prides itself on ethical fundraising practices. We do not engage in telemarketing
+          and we do not share our donor list with other organizations.
+        </p>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h3 class="font-bold text-navy-900">The Lighthouse Country Marine Rescue Society</h3>
+        <dl class="mt-3 text-sm space-y-2 text-slate-600">
+          <div>
+            <dt class="font-medium text-slate-800">Registered name</dt>
+            <dd>Lighthouse Country Marine Rescue Society</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-slate-800">Registered charity number</dt>
+            <dd>86535 7529 RR0001</dd>
+          </div>
+        </dl>
+        <p class="mt-3 text-sm text-slate-600">
+          The society raises funds and performs administrative duties for SAR Unit 59, empowering our members
+          to upgrade personnel training, boat maintenance, public education, rescue gear and equipment.
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h3 class="font-bold text-navy-900">Friends and partners</h3>
+        <ul class="mt-3 text-sm space-y-3 text-slate-600">
+          <li>
+            <span class="font-medium text-slate-800">Primary financial support:</span>
+            <a href="https://www2.gov.bc.ca/gov/content/sports-culture/gambling-fundraising/gaming-grants/community-gaming-grants" class="text-rescue-700 underline underline-offset-2">BC Gaming</a>
+          </li>
+          <li>
+            <span class="font-medium text-slate-800">Major donor:</span>
+            <a href="http://www.rdn.bc.ca/" class="text-rescue-700 underline underline-offset-2">Regional District of Nanaimo</a>
+          </li>
+          <li>
+            <span class="font-medium text-slate-800">Supporters:</span>
+            <a href="http://rcl211.ca/LA.htm" class="text-rescue-700 underline underline-offset-2">Royal Canadian Legion Branch 211 Ladies Auxiliary, Bowser</a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+</Base>
