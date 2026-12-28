@@ -24,3 +24,17 @@
 [2m12:07:46[22m [34m[200][39m / [2m2ms[22m
 [2m12:07:48[22m [34m[200][39m /join/ [2m3ms[22m
 [2m12:08:03[22m [34m[watch][39m /src/styles/global.css
+[2m12:08:03[22m [34m[200][39m /donate/ [2m20ms[22m
+[2m12:08:03[22m [34m[200][39m /join/ [2m20ms[22m
+[2m12:08:42[22m [34m[200][39m / [2m4ms[22m
+[2m12:09:11[22m [34m[200][39m /contact/ [2m2ms[22m
+[2m12:11:18[22m [34m[200][39m /news/2022-10-31-open-house/ [2m57ms[22m
+[2m12:11:25[22m [34m[200][39m /news/ [2m3ms[22m
+[2m12:11:27[22m [34m[200][39m / [2m4ms[22m
+[2m07:20:43[22m [34m[200][39m /donate/ [2m16ms[22m
+[31m[1m07:56:30[22m [ERROR] [vite][39m [31mfile watcher error: EBUSY: resource busy or locked, watch 'E:\Devin\Station59-Website\Incoming Files\RCMSAR Station 59 Introduction1.mp4'[39m
+[31m[1m08:00:40[22m [ERROR] [vite][39m [31mfile watcher error: EBUSY: resource busy or locked, watch 'E:\Devin\Station59-Website\Incoming Files\486569088_1078481950990402_5596321066585507382_n.jpg'[39m
+[31m[1m08:11:33[22m [ERROR] [vite][39m [31mfile watcher error: EBUSY: resource busy or locked, watch 'E:\Devin\Station59-Website\Incoming Files\On Step.jpg'[39m
+[2m08:15:45[22m [34m[watch][39m /src/styles/global.css
+[2m08:15:45[22m [34m[200][39m /donate/ [2m8ms[22m
+[2m08:15:46[22m [34m[200][39m / [2m20ms[22m
