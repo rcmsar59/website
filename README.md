@@ -11,7 +11,8 @@ Lighthouse Country Marine Rescue Society. Replaces the legacy WordPress site.
 - Hosted on **Cloudflare Pages** — builds from this repo automatically
 - News editing: [Pages CMS](https://pagescms.org) (`.pages.yml`) — sign in with
   a GitHub account that has repo access; saving a post commits to the repo and
-  triggers a rebuild
+  triggers a rebuild. **Editor's guide for non-technical members:
+  [NEWS-EDITING.md](NEWS-EDITING.md)**
 
 ## Commands
 
