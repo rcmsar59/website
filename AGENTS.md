@@ -18,9 +18,10 @@ docs: `ADMIN-GUIDE.md` (technical admin) and `NEWS-EDITING.md` (editors).
   `node_modules/ffmpeg-static/ffmpeg.exe` after npm install.
 - Colors come from the `@theme` tokens in `src/styles/global.css`
   (`navy-*`, `rescue-*`) — use them rather than inventing new palette values.
-- `PRE_LAUNCH` in `src/layouts/Base.astro` + `public/robots.txt` keep the
-  site out of search engines until board-approved cutover. Do not flip
-  without the user's explicit instruction.
+- Site is LIVE at https://rcmsar59.ca (cutover 2027-01-01; zone hosted on
+  the society's Cloudflare account, domain still registered at BareMetal).
+  Canonical tags point at the apex, so the `*.workers.dev` preview URL stays
+  enabled as a backup/preview path without SEO duplicate-content risk.
 
 ## Commands
 
