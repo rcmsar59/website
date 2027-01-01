@@ -27,4 +27,4 @@ pnpm-debug.log*
 dev.log
 
 # raw source assets (too large for repo)
-"Incoming Files/"
+Incoming Files/
