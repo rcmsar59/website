@@ -29,8 +29,8 @@ serves from its edge network. That is the entire architecture.
   plus human owners. The service account exists so the org never depends on
   one person; its credentials belong in the society's password vault.
 - **Cloudflare account** — registered to `it@rcmsar59.ca`; humans are invited
-  as members with Administrator role. Hosts the deployment (and eventually
-  DNS for rcmsar59.ca at cutover).
+  as members with Administrator role. Hosts the deployment AND the DNS zone
+  for rcmsar59.ca.
 - When you take over: get yourself added as an owner of the GitHub org and an
   administrator of the Cloudflare account. When the previous admin leaves,
   remove their access from both — no other "handover" is needed because
@@ -53,10 +53,10 @@ serves from its edge network. That is the entire architecture.
 3. Commit and push to `main`
 4. Cloudflare rebuilds automatically — live in 1–2 minutes
 
-There is no staging environment. The pre-launch `noindex` means the preview
-deployment is effectively private until cutover, so mistakes are cheap. After
-launch, consider a `staging` branch — Cloudflare creates preview deployments
-for every branch automatically.
+There is no staging environment — `main` IS the live site, so check changes
+at localhost:4321 before pushing. If that ever feels too risky, create a
+`staging` branch: Cloudflare builds preview deployments for branches
+automatically.
 
 ### If a deploy breaks something
 
@@ -97,16 +97,33 @@ ffmpeg -i input.jpg -vf "scale=1600:-2" -q:v 3 output.jpg
 ffmpeg -i input.mp4 -c:v libx264 -crf 29 -preset medium -an -movflags +faststart output.mp4
 ```
 
-## Launch cutover checklist (when the board approves)
+## Domain and DNS (post-cutover state)
 
-1. `src/layouts/Base.astro` → set `PRE_LAUNCH = false`
-2. `public/robots.txt` → change to `Allow: /` or delete
-3. Move DNS for rcmsar59.ca off BareMetal's nameservers (currently only
-   editable through their support tickets) into the society's Cloudflare
-   account — note the MX records point at Google Workspace and must be
-   recreated exactly
-4. Cloudflare Workers project → add custom domain `rcmsar59.ca` (+ `www`)
-5. Retire the BareMetal hosting once verified; decide the fate of unit59.ca
+Cutover completed 2027-01-01. Current state:
+
+- **Domain registrar: BareMetal** — registration stays there; only DNS
+  hosting moved. Renewals must keep happening at BareMetal or the domain
+  expires (auto-renew ON for the domain).
+- **DNS zone: Cloudflare** (society account) — edit records in the
+  Cloudflare dashboard, not BareMetal's panel. Recreated records include
+  MX → Google Workspace (email), `portal` CNAME → Railway, and the Resend
+  email service records.
+- **Custom domains:** `rcmsar59.ca` + `www.rcmsar59.ca` are attached to the
+  Worker via the `routes` block in `wrangler.jsonc` — managed as code, not
+  in the dashboard. Canonical tags point at the apex.
+- **BareMetal web hosting:** still running but orphaned — nothing points to
+  it. Prepaid until Nov 2027; ensure auto-renew is OFF and it can simply
+  lapse (or cancel it — no prorated refund likely).
+- **Pending decisions:** the fate of `unit59.ca` (dead domain the old site
+  linked to), and optional hardening — DNSSEC (Cloudflare toggle + DS
+  record at BareMetal), and Google Workspace SPF/DKIM records which were
+  never configured.
+
+### If you ever need to move the domain again
+
+The zone's authoritative records are exactly what the Cloudflare dashboard
+shows — export or screenshot them before changing nameservers. The MX and
+`portal` records are the two that must survive any migration intact.
 
 ## Using AI assistants on this project
 
